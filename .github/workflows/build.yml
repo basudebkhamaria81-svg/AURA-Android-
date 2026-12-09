@@ -4,7 +4,7 @@ name: Build AURA APK
 on:
   push:
     paths:
-      - 'AURA_Android_Project(1).zip'
+      - 'AURA_Android_Project.zip'
       - '.github/workflows/build.yml'
   workflow_dispatch:
 
@@ -31,7 +31,7 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip AURA_Android_Project.zip(1) -d source
+          unzip AURA_Android_Project.zip -d source
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -48,3 +48,18 @@ jobs:
         with:
           name: AURA-APK
           path: source/app/build/outputs/apk/debug/app-debug.apk
+          
+
+      - name: Extract project
+        run: |
+          echo "Checking repository files..."
+          ls -la
+          ZIP_FILE=$(find . -maxdepth 3 -type f -iname 'AURA_Android_Project*.zip' -print -quit)
+
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ERROR: Project ZIP not found!"
+            exit 1
+          fi
+
+          mkdir -p source
+          unzip "$ZIP_FILE" -d source
